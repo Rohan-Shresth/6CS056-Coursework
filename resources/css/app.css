@@ -3,7 +3,39 @@
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
+@font-face {
+    font-family: 'FitZone Inter';
+    src: url('/fonts/fitzone-body.ttf') format('truetype');
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'FitZone Condensed';
+    src: url('/fonts/fitzone-heading.ttf') format('truetype');
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'FitZone Condensed';
+    src: url('/fonts/fitzone-heading-italic.ttf') format('truetype');
+    font-style: italic;
+    font-weight: 800;
+    font-display: swap;
+}
+
 @theme {
-    --font-sans: ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'FitZone Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+@theme {
+    --color-brand: #ff4e61;
+    --color-panel: #25252d;
+    --color-ink: #101011;
+    --color-control: #111112;
+    --font-display: 'FitZone Condensed', 'Arial Narrow', Impact, sans-serif;
 }
