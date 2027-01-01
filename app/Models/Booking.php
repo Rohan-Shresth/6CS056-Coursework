@@ -2,9 +2,4 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
-
-class Booking extends Model
-{
-    // Add relationships and attributes when the data model is implemented.
-}
+class Booking extends ClassBooking {}
