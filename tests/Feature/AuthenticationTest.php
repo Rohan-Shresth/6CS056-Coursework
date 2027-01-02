@@ -138,11 +138,74 @@ class AuthenticationTest extends TestCase
         $this->get(route('member.dashboard'))->assertRedirect(route('login'));
     }
 
+    public function test_admin_dashboard_redirects_guests_to_login(): void
+    {
+        $this->get(route('admin.dashboard'))->assertRedirect(route('login'));
+    }
+
     public function test_member_cannot_access_the_admin_dashboard(): void
     {
         $this->actingAs(User::factory()->create())
             ->get(route('admin.dashboard'))
             ->assertForbidden();
+    }
+
+    public function test_admin_can_access_the_admin_dashboard_placeholder_route(): void
+    {
+        $this->actingAs(User::factory()->create(['role' => User::ROLE_ADMIN]))
+            ->get(route('admin.dashboard'))
+            ->assertNoContent();
+    }
+
+    public function test_member_can_access_the_member_dashboard_placeholder_route(): void
+    {
+        $this->actingAs(User::factory()->create(['role' => User::ROLE_MEMBER]))
+            ->get(route('member.dashboard'))
+            ->assertNoContent();
+    }
+
+    public function test_admin_cannot_access_member_only_routes(): void
+    {
+        $this->actingAs(User::factory()->create(['role' => User::ROLE_ADMIN]))
+            ->get(route('member.dashboard'))
+            ->assertForbidden();
+    }
+
+    public function test_logout_prevents_reaccessing_a_protected_route(): void
+    {
+        $user = User::factory()->create(['role' => User::ROLE_MEMBER]);
+        $this->actingAs($user)->post(route('logout'))->assertRedirect(route('login'));
+
+        $this->get(route('member.dashboard'))->assertRedirect(route('login'));
+    }
+
+    public function test_admin_login_redirects_to_the_admin_dashboard(): void
+    {
+        User::factory()->create([
+            'email' => 'admin@example.com',
+            'password' => 'FitZone123',
+            'role' => User::ROLE_ADMIN,
+        ]);
+
+        $this->post(route('login.store'), [
+            'email' => 'admin@example.com',
+            'password' => 'FitZone123',
+        ])->assertRedirect(route('admin.dashboard'));
+    }
+
+    public function test_member_login_uses_the_member_dashboard_after_an_admin_route_was_requested(): void
+    {
+        $user = User::factory()->create([
+            'email' => 'member@example.com',
+            'password' => 'FitZone123',
+            'role' => User::ROLE_MEMBER,
+        ]);
+        $this->get(route('admin.dashboard'))->assertRedirect(route('login'));
+
+        $this->post(route('login.store'), [
+            'email' => $user->email,
+            'password' => 'FitZone123',
+        ])->assertRedirect(route('member.dashboard'));
     }
 
     public function test_password_reset_link_uses_the_broker_without_exposing_the_token(): void

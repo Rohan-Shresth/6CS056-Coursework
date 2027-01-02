@@ -33,7 +33,7 @@ class AuthenticatedSessionController extends Controller
         $user = $request->user();
         $dashboard = $user->isAdmin() ? route('admin.dashboard') : route('member.dashboard');
 
-        return redirect()->intended($dashboard);
+        return redirect()->to($dashboard);
     }
 
     public function destroy(Request $request): RedirectResponse

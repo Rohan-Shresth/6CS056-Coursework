@@ -28,7 +28,7 @@ class RegisteredUserController extends Controller
             'password' => $validated['password'],
         ]);
 
-        $user->forceFill(['role' => 'member'])->save();
+        $user->forceFill(['role' => User::ROLE_MEMBER])->save();
 
         Auth::login($user);
         $request->session()->regenerate();
