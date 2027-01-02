@@ -17,24 +17,29 @@
             <h1 id="register-heading" class="font-display text-[34px] font-extrabold uppercase leading-[0.95] tracking-tight sm:text-[38px]">Create your<br class="hidden sm:block"> account</h1>
             <p class="mt-2 text-sm leading-5 text-zinc-400">Every new account is a member account. Choose a plan next.</p>
 
-            <form data-auth-form="register" method="dialog" novalidate class="mt-4 space-y-3">
+            <form data-auth-form="register" method="POST" action="{{ route('register.store') }}" novalidate class="mt-4 space-y-3">
+                @csrf
                 <x-auth.field name="name" label="Full name" icon="user" placeholder="Your full name" autocomplete="name" />
+                @error('name') <p class="text-[11px] font-medium text-rose-400">{{ $message }}</p> @enderror
                 <x-auth.field name="email" label="Email" type="email" icon="mail" placeholder="name@example.com" autocomplete="email" />
+                @error('email') <p class="text-[11px] font-medium text-rose-400">{{ $message }}</p> @enderror
                 <x-auth.field name="phone" label="Phone number" type="tel" icon="phone" placeholder="Your phone number" autocomplete="tel" />
+                @error('phone') <p class="text-[11px] font-medium text-rose-400">{{ $message }}</p> @enderror
                 <x-auth.field name="password" label="Password" type="password" icon="lock" placeholder="At least 8 characters" autocomplete="new-password" hint="Use 8 or more characters with a letter and a number." toggleable />
+                @error('password') <p class="text-[11px] font-medium text-rose-400">{{ $message }}</p> @enderror
                 <x-auth.field name="password_confirmation" label="Confirm password" type="password" icon="lock" placeholder="Type it again" autocomplete="new-password" toggleable />
 
                 <div class="pt-0.5">
                     <label class="inline-flex cursor-pointer items-start gap-2 text-xs leading-5 text-zinc-300">
-                        <input type="checkbox" name="terms" data-terms class="mt-0.5 size-[18px] shrink-0 rounded border-zinc-500 bg-control accent-brand focus:ring-brand">
+                        <input type="checkbox" name="terms" value="1" data-terms @checked(old('terms')) class="mt-0.5 size-[18px] shrink-0 rounded border-zinc-500 bg-control accent-brand focus:ring-brand">
                         <span>I agree to the <a href="#terms" data-ui-only class="font-semibold text-brand hover:text-rose-300">Terms and Conditions</a>.</span>
                     </label>
                     <p data-terms-error class="hidden pl-[26px] text-[11px] font-medium text-rose-400" aria-live="polite">Please accept the Terms and Conditions to continue.</p>
+                    @error('terms') <p class="pl-[26px] text-[11px] font-medium text-rose-400">{{ $message }}</p> @enderror
                 </div>
 
                 <x-auth.button type="submit" data-auth-submit disabled>Create account</x-auth.button>
                 <p data-register-hint class="text-center text-[11px] text-zinc-400">Complete all required fields to continue.</p>
-                <p data-form-status role="status" class="hidden rounded-lg border border-brand/40 bg-brand/10 px-3 py-2 text-xs text-rose-200"></p>
             </form>
 
             <p class="mt-4 text-center text-xs text-zinc-400">

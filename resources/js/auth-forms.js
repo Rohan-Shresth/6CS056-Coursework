@@ -72,13 +72,11 @@ function isFormValid(form, errors) {
 
 function setupForm(form) {
     const submitButton = form.querySelector('[data-auth-submit]');
-    const status = form.querySelector('[data-form-status]');
 
     const refresh = () => {
         const errors = errorsFor(form);
         renderErrors(form, errors, form.dataset.attempted === 'true');
         if (submitButton) submitButton.disabled = !isFormValid(form, errors);
-        if (status) status.classList.add('hidden');
     };
 
     form.querySelectorAll('[data-auth-input]').forEach((input) => {
@@ -95,19 +93,13 @@ function setupForm(form) {
     });
 
     form.addEventListener('submit', (event) => {
-        event.preventDefault();
         form.dataset.attempted = 'true';
         const errors = errorsFor(form);
         renderErrors(form, errors, true);
 
         if (!isFormValid(form, errors)) {
+            event.preventDefault();
             form.querySelector('[aria-invalid="true"]')?.focus();
-            return;
-        }
-
-        if (status) {
-            status.textContent = 'This preview is front-end only. No information was sent or saved.';
-            status.classList.remove('hidden');
         }
     });
 }

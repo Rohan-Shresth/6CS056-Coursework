@@ -31,11 +31,11 @@
             id="{{ $fieldId }}"
             name="{{ $name }}"
             type="{{ $type }}"
-            value=""
+            value="{{ old($name) }}"
             placeholder="{{ $placeholder }}"
             autocomplete="{{ $autocomplete }}"
             data-auth-input
-            aria-invalid="false"
+            aria-invalid="{{ $errors->has($name) ? 'true' : 'false' }}"
             aria-describedby="{{ $fieldId }}-hint {{ $fieldId }}-error"
             required
             class="h-full min-w-0 flex-1 rounded-lg bg-transparent py-2 pl-9 pr-3 text-sm text-white outline-none placeholder:text-zinc-400 focus-visible:ring-0 aria-[invalid=true]:text-rose-100 {{ $toggleable ? 'pr-11' : '' }}"

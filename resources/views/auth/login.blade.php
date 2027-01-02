@@ -18,20 +18,25 @@
             <h1 id="login-heading" class="font-display text-[34px] font-extrabold uppercase leading-none tracking-tight sm:text-[38px]">Welcome back.</h1>
             <p class="mt-2 text-sm text-zinc-400">Log in to book classes and log your training.</p>
 
-            <form data-auth-form="login" method="dialog" novalidate class="mt-5 space-y-3.5">
+            @if (session('status'))
+                <p role="status" class="mt-4 rounded-lg border border-brand/40 bg-brand/10 px-3 py-2 text-xs text-rose-200">{{ session('status') }}</p>
+            @endif
+            <form data-auth-form="login" method="POST" action="{{ route('login.store') }}" novalidate class="mt-5 space-y-3.5">
+                @csrf
                 <x-auth.field name="email" label="Email" type="email" icon="mail" placeholder="name@example.com" autocomplete="email" />
+                @error('email') <p class="text-[11px] font-medium text-rose-400">{{ $message }}</p> @enderror
                 <x-auth.field name="password" label="Password" type="password" icon="lock" placeholder="Enter your password" autocomplete="current-password" toggleable />
+                @error('password') <p class="text-[11px] font-medium text-rose-400">{{ $message }}</p> @enderror
 
                 <div class="flex items-center justify-between gap-3 pt-0.5 text-xs">
                     <label class="inline-flex cursor-pointer items-center gap-2 text-zinc-200">
-                        <input type="checkbox" name="remember" checked class="size-[18px] rounded border-zinc-500 bg-control accent-brand focus:ring-brand">
+                        <input type="checkbox" name="remember" value="1" @checked(old('remember')) class="size-[18px] rounded border-zinc-500 bg-control accent-brand focus:ring-brand">
                         <span>Keep me signed in</span>
                     </label>
-                    <a href="#forgot-password" data-ui-only class="font-semibold text-brand transition hover:text-rose-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">Forgot password?</a>
+                    <a href="{{ route('password.request') }}" class="font-semibold text-brand transition hover:text-rose-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">Forgot password?</a>
                 </div>
 
                 <x-auth.button type="submit" class="mt-1">Log in</x-auth.button>
-                <p data-form-status role="status" class="hidden rounded-lg border border-brand/40 bg-brand/10 px-3 py-2 text-xs text-rose-200"></p>
             </form>
 
             <p class="mt-5 text-center text-xs text-zinc-400">
